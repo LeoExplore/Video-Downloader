@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频去水印下载器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 密码验证界面 -->
+    <div id="loginContainer" class="container">
+        <div class="login-box">
+            <h1>视频去水印下载器</h1>
+            <p class="subtitle">请输入访问密码</p>
+            <div class="input-group">
+                <input type="password" id="passwordInput" placeholder="请输入密码" maxlength="6">
+                <button id="loginBtn" class="btn-primary">进入</button>
+            </div>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- 主功能界面 -->
+    <div id="mainContainer" class="container hidden">
+        <div class="main-box">
+            <h1 class="main-title">无水印解析下载130多个平台视频，<br>图片，实况Live图</h1>
+            <p class="main-subtitle">支持抖音、快手、小红书等主流平台，一键解析无水印内容</p>
+            
+            <!-- 链接输入区域 -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input type="text" id="linkInput" placeholder="粘贴视频链接" class="link-input">
+                </div>
+                <div class="button-group">
+                    <button id="parseBtn" class="btn-parse">开始解析</button>
+                    <button id="clearBtn" class="btn-clear">清除内容</button>
+                    <button id="pasteBtn" class="btn-paste">📋 粘贴链接</button>
+                </div>
+            </div>
+
+            <!-- 加载状态 -->
+            <div id="loadingSection" class="loading-section hidden">
+                <div class="loading-spinner"></div>
+                <p>正在解析中，请稍候...</p>
+            </div>
+
+            <!-- 解析结果展示区域 -->
+            <div id="resultSection" class="result-section hidden">
+                <h2>解析结果</h2>
+                
+                <!-- 视频信息 -->
+                <div class="video-info">
+                    <h3 id="videoTitle">视频标题</h3>
+                    
+                    <!-- 封面预览 -->
+                    <div class="cover-preview">
+                        <img id="coverImage" src="" alt="视频封面">
+                    </div>
+                    
+                    <!-- 下载按钮 -->
+                    <div class="download-buttons">
+                        <button id="downloadVideo" class="btn-download">
+                            <span class="icon">📹</span>
+                            下载视频
+                        </button>
+                        <button id="downloadCover" class="btn-download">
+                            <span class="icon">🖼️</span>
+                            下载封面
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 错误信息 -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="error-message">
+                    <span class="icon">⚠️</span>
+                    <span id="errorText">解析失败，请检查链接是否正确</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
